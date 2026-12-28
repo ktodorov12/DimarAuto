@@ -6,6 +6,7 @@
 4. About-us section
 5. Carousel
 6. Services section
+    6.1. Roadside assistance section
 7. Maps
 8. Footer
 9. Notifivations
@@ -546,6 +547,99 @@ textarea {
   flex-direction: column;
   font-family: Inter, sans-serif;
   text-align: center;
+}
+
+/*-------------------------------------
+	6.1. Roadside assistance section
+--------------------------------------*/
+.roadside {
+  /* Photo: Saul Brotheridge, https://unsplash.com/photos/PzzF2wmrMqs (Unsplash License; mirrored, lettering removed).
+     The truck is on the right of the photo, the left side fades to black behind the text. */
+  --photo-width: min(70vw, 1300px);
+  --photo-height: calc(var(--photo-width) * 0.67);
+  background:
+    linear-gradient(to left, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.8) 80%, rgba(0, 0, 0, 1) 98%) right top / var(--photo-width) var(--percent-100) no-repeat,
+    linear-gradient(to top, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0.15) 45%) right top / var(--photo-width) var(--photo-height) no-repeat,
+    url("../images/roadside.jpg") right top / var(--photo-width) auto no-repeat,
+    #000;
+}
+
+.roadside-content {
+  width: min(var(--width-VW) - var(--16), var(--container-width-adjacent));
+  margin: 0 auto;
+  padding: var(--8) 0;
+}
+
+.roadside-intro {
+  max-width: 500px;
+  margin-bottom: var(--12);
+}
+
+.roadside-heading {
+  line-height: 1.3;
+}
+
+.roadside-heading::after {
+  content: "";
+  display: block;
+  width: var(--24);
+  height: var(--1);
+  margin: var(--6) 0;
+  background-color: var(--adjacent-color);
+}
+
+.roadside-call {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--3);
+  margin-top: var(--8);
+  padding: var(--4) var(--7);
+  border-radius: 50px;
+  background-color: var(--adjacent-color);
+  color: var(--plain-white);
+  font-size: 1.25rem;
+  font-weight: 900;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+}
+
+.roadside-call:hover {
+  background-color: var(--dark-color);
+  transform: translateY(-2px);
+}
+
+.roadside-call::after {
+  content: none;
+}
+
+.roadside-call img {
+  width: var(--6);
+  height: var(--6);
+}
+
+.roadside-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--5);
+  margin-top: var(--6);
+}
+
+.roadside-list li {
+  display: flex;
+  gap: var(--3);
+  color: var(--description-text);
+  line-height: var(--line-height-text);
+}
+
+.roadside-list li::before {
+  content: "";
+  flex-shrink: 0;
+  width: var(--line-height-text);
+  height: var(--line-height-text);
+  border-radius: 50%;
+  background: var(--adjacent-color)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 12.5l3.5 3.5 7.5-8'/%3E%3C/svg%3E")
+    center / contain no-repeat;
 }
 
 /*-------------------------------------
